@@ -42,11 +42,17 @@ class KListStoreTests {
   }
 
   @Test
+  fun testReadIndexFromEmptyList() = runTest {
+    assertEquals(null, store.get(0))
+  }
+
+  @Test
   fun testReadIndex() = runTest {
     store.plus(OREO, MYLO)
     val expect: Cat = MYLO
     val actual: Cat? = store.get(1)
     assertEquals(expect, actual)
+    assertEquals(null, store.get(2))
   }
 
   @Test
@@ -101,6 +107,16 @@ class KListStoreTests {
     val expect: List<Cat> = listOf(MYLO, OREO.copy(age = OREO.age + 1))
     val actual: List<Cat> = store.getOrEmpty()
     assertEquals(expect, actual)
+  }
+
+  @Test
+  fun testUpdatesOrEmptyAfterDelete() = runTest {
+    store.plus(MYLO)
+    store.updatesOrEmpty.test {
+      assertEquals(listOf(MYLO), awaitItem())
+      store.delete()
+      assertEquals(emptyList(), awaitItem())
+    }
   }
 
   @Test
