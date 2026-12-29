@@ -110,6 +110,16 @@ class KListStoreTests {
   }
 
   @Test
+  fun testUpdatesOrEmptyAfterDelete() = runTest {
+    store.plus(MYLO)
+    store.updatesOrEmpty.test {
+      assertEquals(listOf(MYLO), awaitItem())
+      store.delete()
+      assertEquals(emptyList(), awaitItem())
+    }
+  }
+
+  @Test
   fun testUpdatesOrEmpty() = runTest {
     store.updatesOrEmpty.test {
       assertEquals(mutableListOf(), awaitItem())

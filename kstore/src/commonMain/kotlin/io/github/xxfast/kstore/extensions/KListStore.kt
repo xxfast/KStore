@@ -2,7 +2,7 @@ package io.github.xxfast.kstore.extensions
 
 import io.github.xxfast.kstore.KStore
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 
 /**
@@ -58,7 +58,6 @@ public suspend fun <T : @Serializable Any> KStore<List<T>>.mapIndexed(operation:
   update { list -> list?.mapIndexed { index, t -> operation(index, t) } }
 }
 
-/** Observe a list store for updates */
+/** Observe list updates, emitting an empty list when the stored value is null. */
 public val <T : @Serializable Any> KStore<List<T>>.updatesOrEmpty: Flow<List<T>>
-  get() =
-  updates.filterNotNull()
+  get() = updates.map { it.orEmpty() }
