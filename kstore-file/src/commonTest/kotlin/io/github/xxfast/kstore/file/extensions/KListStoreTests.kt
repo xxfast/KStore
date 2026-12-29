@@ -42,11 +42,17 @@ class KListStoreTests {
   }
 
   @Test
+  fun testReadIndexFromEmptyList() = runTest {
+    assertEquals(null, store.get(0))
+  }
+
+  @Test
   fun testReadIndex() = runTest {
     store.plus(OREO, MYLO)
     val expect: Cat = MYLO
     val actual: Cat? = store.get(1)
     assertEquals(expect, actual)
+    assertEquals(null, store.get(2))
   }
 
   @Test

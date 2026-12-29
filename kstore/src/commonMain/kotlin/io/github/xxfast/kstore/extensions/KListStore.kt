@@ -14,12 +14,12 @@ public suspend fun <T : @Serializable Any> KStore<List<T>>.getOrEmpty(): List<T>
   get() ?: emptyList()
 
 /**
- * Get an item from list of type [T] from the store, or null if the store is empty
+ * Get an item from the stored list, or null if there is no item at [index]
  *
  * @param index index of the item from the list
  */
 public suspend fun <T : @Serializable Any> KStore<List<T>>.get(index: Int): T? =
-  get()?.get(index)
+  get()?.getOrNull(index)
 
 /**
  * Add item(s) to the end of the list of type [T] to the store
